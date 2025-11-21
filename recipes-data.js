@@ -1,0 +1,230 @@
+// Recipe Data
+const recipesData = [
+    {
+    id: "recipe_pavbhaji_001",
+    title: "Pav Bhaji",
+    description: "A spicy, buttery mashed vegetable curry served with soft toasted pav. A popular Mumbai street food loved by all age groups.",
+    category: "snacks",
+    ingredients: [
+        "2 potatoes, boiled and mashed",
+        "1 cup cauliflower, chopped",
+        "1/2 cup green peas",
+        "1 capsicum, finely chopped",
+        "2 tomatoes, finely chopped",
+        "2 onions, finely chopped",
+        "2 tbsp ginger-garlic paste",
+        "3 tbsp pav bhaji masala",
+        "1 tsp red chilli powder",
+        "1/2 tsp turmeric powder",
+        "4 tbsp butter",
+        "2 tbsp oil",
+        "Salt to taste",
+        "1 tbsp lemon juice",
+        "Fresh coriander for garnish",
+        "6 pav buns"
+    ],
+    steps: [
+        "Boil potatoes, peas, and cauliflower until soft; mash lightly",
+        "Heat butter and oil in a pan, add onions and sauté until golden",
+        "Add ginger-garlic paste and cook for 1 minute",
+        "Add tomatoes, capsicum, turmeric, chilli powder, pav bhaji masala, and cook until soft",
+        "Add boiled vegetables and mash everything together",
+        "Add water to adjust consistency and let it simmer for 10 minutes",
+        "Toast pav in butter on a tawa",
+        "Serve bhaji hot with butter, lemon, and coriander"
+    ],
+    times: 40,
+    difficulty: "Medium",
+    image: "./pavbhaji.webp"
+},
+    {
+        id: "recipe_biryani_002",
+        title: "Chicken Biryani",
+        description: "A flavorful and aromatic rice dish cooked with spices, chicken, and fragrant basmati rice. Layered and slow-cooked to perfection, this royal dish is perfect for special occasions.",
+        category: "biryani",
+        ingredients: [
+            "2 cups basmati rice",
+            "500g chicken pieces",
+            "2 large onions, thinly sliced",
+            "1 cup yogurt",
+            "3 tomatoes, chopped",
+            "2 tbsp biryani masala",
+            "2 tbsp ginger-garlic paste",
+            "1/2 cup fresh mint leaves",
+            "1/2 cup fresh coriander leaves",
+            "4 tbsp ghee",
+            "1/4 tsp saffron soaked in 1/4 cup warm milk",
+            "4 green cardamoms",
+            "2 bay leaves",
+            "1 inch cinnamon stick",
+            "4 cloves",
+            "1 tsp cumin seeds",
+            "Salt to taste",
+            "2 tbsp lemon juice"
+        ],
+        steps: [
+            "Marinate chicken with yogurt, ginger-garlic paste, biryani masala, lemon juice, and salt for 30 minutes",
+            "Wash and soak basmati rice for 30 minutes, then drain",
+            "Boil water with whole spices and salt, add rice and cook until 70% done, drain and set aside",
+            "Heat ghee in a heavy-bottomed pan and fry onions until golden brown and crispy, remove half for garnish",
+            "Add marinated chicken to the remaining onions and cook for 15-20 minutes until chicken is tender",
+            "Layer the partially cooked rice over the cooked chicken",
+            "Sprinkle fried onions, mint leaves, coriander leaves, and saffron milk on top",
+            "Cover the pan tightly with aluminum foil and lid",
+            "Cook on low heat (dum) for 25-30 minutes until rice is fully cooked",
+            "Gently mix and serve hot with raita, salad, and boiled eggs"
+        ],
+        times: 90,
+        difficulty: "Hard",
+        image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600"
+    },
+    {
+        id: "recipe_pizza_002",
+        title: "Margherita Pizza",
+        description: "Classic Italian pizza with fresh tomato sauce, mozzarella cheese, and basil. Simple yet delicious, this pizza showcases quality ingredients with a perfectly crispy crust.",
+        category: "pizza",
+        ingredients: [
+            "2 cups all-purpose flour",
+            "1 tsp instant yeast",
+            "1 tsp sugar",
+            "3/4 cup warm water",
+            "2 tbsp olive oil",
+            "1 tsp salt",
+            "1 cup tomato sauce",
+            "2 cups shredded mozzarella cheese",
+            "Fresh basil leaves",
+            "2 cloves garlic, minced",
+            "1 tsp dried oregano",
+            "1/2 tsp red pepper flakes",
+            "Olive oil for drizzling",
+            "Salt and pepper to taste"
+        ],
+        steps: [
+            "In a bowl, mix warm water, sugar, and yeast. Let it sit for 5-10 minutes until frothy",
+            "Add flour, salt, and olive oil to the yeast mixture and knead into a smooth dough",
+            "Cover the dough and let it rise in a warm place for 1-2 hours until doubled in size",
+            "Preheat oven to 475°F (245°C) and place a pizza stone or baking sheet inside",
+            "Roll out the dough on a floured surface to your desired thickness",
+            "Spread tomato sauce evenly over the dough, leaving a border for the crust",
+            "Sprinkle minced garlic, then add mozzarella cheese evenly",
+            "Season with oregano, salt, pepper, and red pepper flakes",
+            "Carefully transfer to the preheated pizza stone or baking sheet",
+            "Bake for 12-15 minutes until crust is golden and cheese is bubbly",
+            "Remove from oven, add fresh basil leaves, drizzle with olive oil, and serve hot"
+        ],
+        times: 150,
+        difficulty: "Medium",
+        image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600"
+    },
+    {
+        id: "recipe_pasta_001",
+        title: "Creamy Alfredo Pasta",
+        description: "Rich and creamy fettuccine pasta tossed in a silky garlic parmesan sauce. This indulgent Italian-American favorite is comfort food at its finest.",
+        category: "pasta",
+        ingredients: [
+            "400g fettuccine pasta",
+            "3 tbsp butter",
+            "4 cloves garlic, minced",
+            "2 cups heavy cream",
+            "1 1/2 cups freshly grated parmesan cheese",
+            "1/4 tsp nutmeg",
+            "Salt to taste",
+            "1/2 tsp black pepper",
+            "Fresh parsley for garnish",
+            "1/4 cup pasta water (reserved)",
+            "Extra parmesan for serving"
+        ],
+        steps: [
+            "Bring a large pot of salted water to boil",
+            "Add fettuccine and cook according to package directions until al dente",
+            "Reserve 1/4 cup pasta water before draining",
+            "In a large pan, melt butter over medium heat",
+            "Add minced garlic and sauté for 1-2 minutes until fragrant (don't brown)",
+            "Pour in heavy cream and bring to a gentle simmer",
+            "Reduce heat to low and gradually add parmesan cheese, stirring constantly until melted and smooth",
+            "Season with salt, pepper, and nutmeg",
+            "Add drained pasta to the sauce and toss to coat evenly",
+            "If sauce is too thick, add reserved pasta water a little at a time",
+            "Serve immediately garnished with fresh parsley and extra parmesan cheese"
+        ],
+        times: 25,
+        difficulty: "Easy",
+        image: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=600"
+    },
+    {
+        id: "recipe_cake_001",
+        title: "Chocolate Fudge Cake",
+        description: "Decadent, moist chocolate cake with rich chocolate frosting. This show-stopping dessert is perfect for birthdays and celebrations, delivering intense chocolate flavor in every bite.",
+        category: "cake",
+        ingredients: [
+            "2 cups all-purpose flour",
+            "2 cups granulated sugar",
+            "3/4 cup cocoa powder",
+            "2 tsp baking soda",
+            "1 tsp baking powder",
+            "1 tsp salt",
+            "2 large eggs",
+            "1 cup buttermilk",
+            "1 cup hot coffee",
+            "1/2 cup vegetable oil",
+            "2 tsp vanilla extract",
+            "For frosting: 1 cup butter softened, 3 1/2 cups powdered sugar, 1/2 cup cocoa powder, 1/3 cup milk, 2 tsp vanilla extract"
+        ],
+        steps: [
+            "Preheat oven to 350°F (175°C)",
+            "Grease and flour two 9-inch round cake pans",
+            "In a large bowl, whisk together flour, sugar, cocoa powder, baking soda, baking powder, and salt",
+            "In another bowl, beat eggs, then add buttermilk, hot coffee, oil, and vanilla extract",
+            "Gradually add wet ingredients to dry ingredients and mix until well combined (batter will be thin)",
+            "Pour batter evenly into prepared pans",
+            "Bake for 30-35 minutes until a toothpick inserted in center comes out clean",
+            "Cool cakes in pans for 10 minutes, then turn out onto wire racks to cool completely",
+            "For frosting: Beat butter until creamy, gradually add powdered sugar and cocoa powder",
+            "Add milk and vanilla, beat on high speed for 3 minutes until light and fluffy",
+            "Place one cake layer on serving plate, spread with frosting",
+            "Top with second layer and frost top and sides of entire cake",
+            "Refrigerate for 30 minutes before serving for best results"
+        ],
+        times: 60,
+        difficulty: "Medium",
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"
+    },
+    {
+        id: "recipe_burger_002",
+        title: "Chicken Burger",
+        description: "Crispy or grilled chicken burger with lettuce, tomato, and mayo. A lighter alternative to beef burgers that's equally delicious and satisfying.",
+        category: "burger",
+        ingredients: [
+            "4 chicken breast fillets",
+            "4 burger buns",
+            "4 lettuce leaves",
+            "1 tomato, sliced",
+            "1 onion, sliced",
+            "4 slices cheese (optional)",
+            "1/2 cup mayonnaise",
+            "1 tsp paprika",
+            "1 tsp garlic powder",
+            "Salt and pepper to taste",
+            "2 tbsp oil for cooking"
+        ],
+        steps: [
+            "Pound chicken breasts to even thickness",
+            "Season chicken with salt, pepper, paprika, and garlic powder",
+            "Heat oil in a pan over medium-high heat",
+            "Cook chicken for 5-6 minutes per side until golden and cooked through",
+            "If using cheese, add it in the last minute and cover to melt",
+            "Toast burger buns lightly",
+            "Spread mayo on both bun halves",
+            "Layer bottom bun with lettuce, tomato, chicken patty, and onion",
+            "Cover with top bun and serve with fries"
+        ],
+        times: 25,
+        difficulty: "Easy",
+        image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600"
+    }
+];
+
+// Export for use in other files
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = recipesData;
+}
