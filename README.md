@@ -1,59 +1,71 @@
 # Recipe Manager Web Application
 
-A full-stack Recipe Manager web application built with HTML, CSS, and JavaScript. This application allows users to manage their favorite recipes with full CRUD (Create, Read, Update, Delete) functionality, search capabilities, and filtering options. All data is stored locally using browser localStorage.
+A modern, responsive Recipe Manager web application built with HTML, CSS, and JavaScript. This application allows users to manage their favorite recipes with full CRUD (Create, Read, Update, Delete) functionality, advanced search capabilities, category-based filtering, and difficulty filters. All data is stored locally using browser localStorage.
 
 ## 🚀 How to Run the Application
 
 ### Prerequisites
-- A modern web browser (Chrome, Firefox, Safari, or Edge)
+- A modern web browser (Chrome, Firefox, Safari, or Edge recommended)
 - No server or backend required - runs entirely in the browser
+- JavaScript must be enabled in your browser
 
 ### Running the App
-1. Navigate to the project folder: `c:\Users\Ankita\Desktop\Recipe`
+1. Navigate to the project folder: `c:\Users\Ankita\Downloads\Recipe (1)`
 2. Open `index.html` in your web browser by:
    - Double-clicking the file, OR
    - Right-clicking and selecting "Open with" → Your preferred browser, OR
    - Dragging the file into an open browser window
 
-3. The application will automatically load with sample recipes including Biryani (the candidate's favorite dish) as the first recipe.
+3. The application will automatically load with 6 pre-loaded sample recipes including:
+   - Pav Bhaji (featured snack)
+   - Chicken Biryani
+   - Margherita Pizza
+   - Creamy Alfredo Pasta
+   - Chocolate Fudge Cake
+   - Chicken Burger
 
 ## 📋 Features
 
 ### 1. Views/Pages
-- **Home (Recipe List)**: Grid layout displaying all recipes as cards with search and filter controls
-- **Recipe Detail**: Full recipe view with ingredients, steps, prep time, difficulty, and action buttons
-- **Add/Edit Recipe Form**: Form for creating new recipes or editing existing ones with validation
+- **Home Page (index.html)**: Main landing page with grid layout displaying all recipe cards
+- **Recipe Detail Modal**: Full-screen overlay showing complete recipe information with ingredients, steps, prep time, difficulty, and category
+- **Add/Edit Recipe Modal**: Popup form for creating new recipes or editing existing ones with comprehensive validation
 
 ### 2. Data Management
-- **Initial Load**: Automatically inserts 5 sample recipes including the candidate's favorite (Biryani)
+- **Initial Load**: Automatically loads 6 pre-defined recipes from `recipes-data.js`
 - **localStorage Structure**: Recipes stored under the key "recipes" as a JSON array
-- **Persistent Storage**: All changes are saved to localStorage and persist across browser sessions
+- **Persistent Storage**: All changes (add, edit, delete) are saved to localStorage and persist across browser sessions
+- **Separate Data File**: Initial recipe data maintained in `recipes-data.js` for easy customization
 
 ### 3. CRUD Operations
-- **Create**: Add new recipes through the form with full validation
-- **Read**: View all recipes on the home page or individual recipe details
-- **Update**: Edit existing recipes while preserving the recipe ID
-- **Delete**: Remove recipes with confirmation prompt to prevent accidental deletion
+- **Create**: Add new recipes through modal form with category selection and full validation
+- **Read**: Browse all recipes on home page grid or view individual recipe details in modal
+- **Update**: Edit existing recipes via modal form while preserving the recipe ID
+- **Delete**: Remove recipes with confirmation dialog to prevent accidental deletion
 
 ### 4. Search & Filter
-- **Search**: Real-time search by recipe title (case-insensitive)
-- **Difficulty Filter**: Filter by Easy, Medium, Hard, or show All
-- **Time Filter**: Optional filter to show only recipes with prep time ≤ specified minutes
-- **Clear Filters**: Reset all filters with one click
+- **Real-Time Search**: Search by recipe title, description, or ingredients (case-insensitive)
+- **Category Filter**: Filter by Biryani, Pizza, Burger, Pasta, Cake, or Other categories with custom dropdown
+- **Difficulty Filter**: Custom dropdown to filter by Easy, Medium, Hard, or show All
+- **Time Filter**: Filter recipes by maximum preparation time (in minutes)
+- **Clear Filters**: One-click button to reset all filters and show all recipes
+- **Combined Filters**: All filters work together for precise recipe discovery
 
 ### 5. Responsive Design
-- Fully responsive layout that works on desktop, tablet, and mobile devices
-- Grid layout automatically adjusts columns based on screen size
-- Mobile-optimized navigation and forms
-- No CSS frameworks used - pure custom CSS
+- Fully responsive layout optimized for desktop, tablet, and mobile devices
+- CSS Grid layout that automatically adjusts columns based on screen size
+- Mobile-optimized modals with touch-friendly controls
+- Custom-styled dropdown menus with smooth animations
+- No CSS frameworks used - 100% custom CSS in `styles.css` and `add-recipe-form.css`
 
 ### 6. Error Handling & Validation
-- Client-side form validation for all required fields
-- Clear error messages displayed below each invalid field
-- URL validation for optional image field
-- Graceful handling of corrupted localStorage data
-- Default placeholder images for missing recipe images
-- Confirmation dialogs for destructive actions (delete)
+- Client-side form validation for all required fields (title, description, category, ingredients, steps, time, difficulty)
+- Real-time error messages displayed below each invalid field
+- URL validation for optional recipe image field
+- Image error handling with automatic fallback to default placeholder images
+- Graceful handling of corrupted or missing localStorage data
+- Confirmation dialogs for destructive actions (delete recipe)
+- Safe HTML escaping to prevent XSS attacks
 
 ## 📦 Data Structure in localStorage
 
@@ -66,50 +78,83 @@ A full-stack Recipe Manager web application built with HTML, CSS, and JavaScript
 ```javascript
 [
   {
-    "id": "1700000000000abc123",           // Unique identifier (timestamp + random string)
-    "title": "Biryani",                    // Recipe name
-    "description": "A flavorful and...",   // Brief description
-    "ingredients": [                        // Array of ingredient strings
-      "2 cups basmati rice",
-      "500g chicken or mutton",
+    "id": "recipe_pavbhaji_001",              // Unique identifier (string)
+    "title": "Pav Bhaji",                     // Recipe name
+    "description": "A spicy, buttery...",     // Brief description
+    "category": "snacks",                      // Category: biryani, pizza, burger, pasta, cake, other
+    "ingredients": [                           // Array of ingredient strings
+      "2 potatoes, boiled and mashed",
+      "1 cup cauliflower, chopped",
       "..."
     ],
-    "steps": [                              // Array of instruction steps
-      "Marinate the meat...",
-      "Cook basmati rice...",
+    "steps": [                                 // Array of instruction steps
+      "Boil potatoes, peas, and cauliflower...",
+      "Heat butter and oil in a pan...",
       "..."
     ],
-    "times": 90,                            // Prep time in minutes (integer)
-    "difficulty": "Hard",                   // One of: "Easy", "Medium", "Hard"
-    "image": "https://example.com/..."      // Optional image URL (string, can be empty)
+    "times": 40,                               // Prep time in minutes (integer)
+    "difficulty": "Medium",                    // One of: "Easy", "Medium", "Hard"
+    "image": "https://example.com/..."        // Image URL (string, can be empty or relative path)
   }
 ]
 ```
+
+### Sample Recipe Categories
+- **biryani**: Rice-based dishes (🍛)
+- **pizza**: Pizza varieties (🍕)
+- **burger**: Burger types (🍔)
+- **pasta**: Pasta dishes (🍝)
+- **cake**: Desserts and cakes (🍰)
+- **snacks**: Snacks and street food
+- **other**: Miscellaneous recipes (🧩)
 
 ## 🏗️ Technical Implementation
 
 ### File Structure
 ```
-Recipe/
-├── index.html      # Main HTML structure with all views
-├── styles.css      # Complete styling with responsive design
-└── script.js       # All JavaScript logic for CRUD, search, and UI
+Recipe (1)/
+├── index.html              # Main HTML structure with home view and modals
+├── add-recipe-form.html    # Standalone add recipe form page
+├── styles.css              # Main styling with responsive design and animations
+├── add-recipe-form.css     # Specific styles for add recipe form
+├── script.js               # Core JavaScript logic for CRUD, search, and UI
+├── recipes-data.js         # Initial recipe data (6 pre-loaded recipes)
+└── README.md               # Project documentation
 ```
 
 ### Key Technologies
-- **HTML5**: Semantic markup, form validation attributes
-- **CSS3**: Flexbox, Grid, animations, media queries
-- **JavaScript (ES6+)**: localStorage API, DOM manipulation, event handling
+- **HTML5**: Semantic markup, modal overlays, form validation attributes
+- **CSS3**: Flexbox, Grid, custom dropdowns, animations, transitions, media queries
+- **JavaScript (ES6+)**: 
+  - localStorage API for data persistence
+  - DOM manipulation and event handling
+  - Dynamic content rendering
+  - Array methods for filtering and searching
 - **No frameworks**: Pure vanilla JavaScript, HTML, and CSS
 
-### Modular JavaScript Structure
-- `initializeApp()`: Application initialization
-- `initializeRecipes()`: Loads sample recipes on first run
-- `displayRecipes()`: Renders filtered recipe cards
-- `showRecipeDetail()`: Displays full recipe information
-- `handleFormSubmit()`: Processes form data with validation
-- `editRecipe()` / `deleteRecipe()`: CRUD operations
-- `getRecipes()` / `saveRecipes()`: localStorage interface
+### Modular JavaScript Structure (script.js)
+- `initializeRecipes()`: Loads recipes from localStorage or initializes with default data from recipes-data.js
+- `saveRecipes()`: Saves recipe array to localStorage with error handling
+- `setupEventListeners()`: Attaches all event listeners for buttons, modals, forms, and filters
+- `displayRecipes()`: Renders filtered recipe cards based on search and filter criteria
+- `createRecipeCard()`: Generates HTML for individual recipe card
+- `showRecipeDetail()`: Displays full recipe information in modal overlay
+- `editRecipe()`: Populates form with existing recipe data for editing
+- `deleteRecipe()`: Removes recipe with confirmation dialog
+- `handleFormSubmit()`: Processes form data with validation for add/update operations
+- `escapeHtml()`: Sanitizes user input to prevent XSS attacks
+
+### Modal System
+- **Recipe Detail Modal**: Full-screen overlay with recipe information
+- **Add/Edit Recipe Modal**: Popup form with validation and dynamic title
+- Click outside modal or close button to dismiss
+- Body scroll locked when modal is open for better UX
+
+### Custom Dropdown Components
+- **Category Dropdown**: Custom-styled dropdown for filtering by dish category
+- **Difficulty Dropdown**: Custom-styled dropdown for filtering by difficulty level
+- Smooth animations and hover effects
+- Click-outside detection to close dropdowns
 
 ## 🔒 Assumptions and Limitations
 
