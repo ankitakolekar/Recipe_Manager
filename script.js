@@ -411,7 +411,6 @@ function displayRecipes() {
 
 // Create recipe card HTML
 function createRecipeCard(recipe) {
-  const defaultImage = 'https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=600';
   const difficultyClass = recipe.difficulty ? recipe.difficulty.toLowerCase() : 'medium';
   const isFav = isFavorite(recipe.id);
   const heartIcon = isFav ? '❤️' : '🤍';
@@ -422,7 +421,7 @@ function createRecipeCard(recipe) {
       <button class="favorite-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavoriteCard('${recipe.id}')" title="${isFav ? 'Remove from favorites' : 'Add to favorites'}">
         ${heartIcon}
       </button>
-      <img src="${recipe.image || defaultImage}" alt="${escapeHtml(recipe.title)}" class="recipe-img" onerror="this.src='${defaultImage}'">
+      ${(recipe.image && recipe.image.trim()) ? `<img src="${recipe.image}" alt="${escapeHtml(recipe.title)}" class="recipe-img">` : ''}
       <div class="recipe-card-body">
         <h3 class="recipe-title">${escapeHtml(recipe.title)}</h3>
         <p class="recipe-desc">${escapeHtml(recipe.description || 'No description available')}</p>
@@ -433,7 +432,7 @@ function createRecipeCard(recipe) {
         </div>
         <div class="recipe-actions">
           <button class="btn-view" onclick="event.stopPropagation(); showRecipeDetail('${recipe.id}')">View Recipe</button>
-          <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart({id:'${recipe.id}', title:'${escapeHtml(recipe.title)}', price:${price}, image:'${recipe.image || defaultImage}', category:'${recipe.category || 'other'}', difficulty:'${recipe.difficulty || 'Medium'}', times:${recipe.times || 0}})">🛒 Add</button>
+          <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart({id:'${recipe.id}', title:'${escapeHtml(recipe.title)}', price:${price}, image:'${recipe.image || ''}', category:'${recipe.category || 'other'}', difficulty:'${recipe.difficulty || 'Medium'}', times:${recipe.times || 0}})">🛒 Add</button>
         </div>
       </div>
     </article>
@@ -457,7 +456,6 @@ function showRecipeDetail(recipeId) {
     return;
   }
 
-  const defaultImage = 'https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=600';
   const difficultyClass = recipe.difficulty ? recipe.difficulty.toLowerCase() : 'medium';
   const isFav = isFavorite(recipe.id);
 
@@ -468,7 +466,7 @@ function showRecipeDetail(recipeId) {
 
   detailContent.innerHTML = `
     <div class="detail-header">
-      <img src="${recipe.image || defaultImage}" alt="${escapeHtml(recipe.title)}" class="detail-img" onerror="this.src='${defaultImage}'">
+      ${(recipe.image && recipe.image.trim()) ? `<img src="${recipe.image}" alt="${escapeHtml(recipe.title)}" class="detail-img">` : ''}
       <div class="detail-header-content">
         <h2>${escapeHtml(recipe.title)}</h2>
         <p class="detail-desc">${escapeHtml(recipe.description || 'A delicious recipe to try')}</p>

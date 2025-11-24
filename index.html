@@ -221,6 +221,12 @@
                     </div>
 
                     <div class="form-group">
+                        <label for="recipePrice">Price (₹) *</label>
+                        <input type="number" id="recipePrice" min="1" required placeholder="e.g., 250">
+                        <span class="error-message" id="priceError"></span>
+                    </div>
+
+                    <div class="form-group">
                         <label for="recipeImage">Recipe Image URL (optional)</label>
                         <input type="url" id="recipeImage" placeholder="https://example.com/image.jpg">
                         <span class="error-message" id="imageError"></span>
