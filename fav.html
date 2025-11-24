@@ -13,8 +13,19 @@
   <header>
     <div class="header-main">
       <div class="header-brand">
-        <img src="https://img.icons8.com/fluency/96/restaurant.png" class="brand-logo" alt="Recipe Icon">
-        <h1 class="brand-title">Recipe Manager</h1>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <img src="https://img.icons8.com/fluency/96/restaurant.png" class="brand-logo" alt="Recipe Icon">
+          <h1 class="brand-title">Recipe Manager</h1>
+        </div>
+        <div class="header-filters header-filters-mobile">
+          <a href="index.html" class="btn-home" title="Go Home">
+            <span class="home-icon">🏠</span>
+            <span class="home-text">Home</span>
+          </a>
+          <a href="fav.html" class="btn-fav-icon active" title="Favorites">
+            <span class="fav-icon-only">❤️</span>
+          </a>
+        </div>
       </div>
       <div class="search-wrap" role="search" aria-label="Search recipes">
         <div class="search" role="searchbox">
@@ -22,14 +33,13 @@
           <button class="btn-search" aria-label="Search">Search</button>
         </div>
       </div>
-      <div class="header-filters">
+      <div class="header-filters header-filters-desktop">
         <a href="index.html" class="btn-home" title="Go Home">
           <span class="home-icon">🏠</span>
           <span class="home-text">Home</span>
         </a>
-        <a href="fav.html" class="btn-favorite active" title="Favorites">
-          <span class="fav-icon">❤️</span>
-          <span class="fav-text">Favorites</span>
+        <a href="fav.html" class="btn-fav-icon active" title="Favorites">
+          <span class="fav-icon-only">❤️</span>
         </a>
       </div>
     </div>
