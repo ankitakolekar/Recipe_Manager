@@ -1,12 +1,69 @@
 let recipes = [];
 let currentCategory = '';
+let currentDifficulty = '';
 let editingRecipeId = null;
+
+// Favorite functionality
+const STORAGE_FAVORITES = 'favoriteRecipes';
+
+function loadFavorites() {
+  try {
+    const raw = localStorage.getItem(STORAGE_FAVORITES) || '[]';
+    return JSON.parse(raw);
+  } catch {
+    return [];
+  }
+}
+
+function saveFavorites(arr) {
+  localStorage.setItem(STORAGE_FAVORITES, JSON.stringify(arr));
+  updateFavoriteCount();
+}
+
+function isFavorite(recipeId) {
+  const favorites = loadFavorites();
+  return favorites.some(f => f.id === recipeId);
+}
+
+function toggleFavorite(recipe) {
+  const favorites = loadFavorites();
+  const index = favorites.findIndex(f => f.id === recipe.id);
+  
+  if (index >= 0) {
+    // Remove from favorites
+    favorites.splice(index, 1);
+    saveFavorites(favorites);
+    return false;
+  } else {
+    // Add to favorites
+    favorites.push(recipe);
+    saveFavorites(favorites);
+    return true;
+  }
+}
+
+function updateFavoriteCount() {
+  const favCount = document.getElementById('favCount');
+  if (favCount) {
+    const favorites = loadFavorites();
+    favCount.textContent = favorites.length;
+    favCount.style.display = favorites.length > 0 ? 'inline-flex' : 'none';
+  }
+}
 
 // Initialize application
 document.addEventListener('DOMContentLoaded', () => {
   initializeRecipes();
   setupEventListeners();
   displayRecipes();
+  updateFavoriteCount();
+  
+  // Check if we need to open a specific recipe (from favorites page)
+  const viewRecipeId = localStorage.getItem('viewRecipeId');
+  if (viewRecipeId) {
+    localStorage.removeItem('viewRecipeId');
+    setTimeout(() => showRecipeDetail(viewRecipeId), 100);
+  }
 });
 
 // Load recipes from localStorage or default data
@@ -71,6 +128,7 @@ function setupEventListeners() {
         
         // Get difficulty and update filter
         const difficulty = item.dataset.difficulty || '';
+        currentDifficulty = difficulty;
         
         // Update hidden select if it exists
         if (difficultyFilter) {
@@ -141,6 +199,7 @@ function setupEventListeners() {
       if (difficultyFilter) difficultyFilter.value = '';
       if (timeFilter) timeFilter.value = '';
       currentCategory = '';
+      currentDifficulty = '';
       displayRecipes();
     });
   }
@@ -230,7 +289,7 @@ function setupEventListeners() {
 // Display filtered recipes
 function displayRecipes() {
   const searchQuery = (document.getElementById('searchInput')?.value || '').toLowerCase();
-  const difficultyFilter = document.getElementById('difficultyFilter')?.value || '';
+  const difficultyFilter = currentDifficulty || document.getElementById('difficultyFilter')?.value || '';
   const timeFilter = parseInt(document.getElementById('timeFilter')?.value) || Infinity;
 
   const filtered = recipes.filter(recipe => {
@@ -278,9 +337,14 @@ function displayRecipes() {
 function createRecipeCard(recipe) {
   const defaultImage = 'https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=600';
   const difficultyClass = recipe.difficulty ? recipe.difficulty.toLowerCase() : 'medium';
+  const isFav = isFavorite(recipe.id);
+  const heartIcon = isFav ? '❤️' : '🤍';
   
   return `
     <article class="recipe-card" data-id="${recipe.id}">
+      <button class="favorite-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavoriteCard('${recipe.id}')" title="${isFav ? 'Remove from favorites' : 'Add to favorites'}">
+        ${heartIcon}
+      </button>
       <img src="${recipe.image || defaultImage}" alt="${escapeHtml(recipe.title)}" class="recipe-img" onerror="this.src='${defaultImage}'">
       <div class="recipe-card-body">
         <h3 class="recipe-title">${escapeHtml(recipe.title)}</h3>
@@ -295,6 +359,15 @@ function createRecipeCard(recipe) {
   `;
 }
 
+// Toggle favorite from card
+function toggleFavoriteCard(recipeId) {
+  const recipe = recipes.find(r => r.id === recipeId);
+  if (recipe) {
+    toggleFavorite(recipe);
+    displayRecipes(); // Refresh to update heart icon
+  }
+}
+
 // Show recipe detail
 function showRecipeDetail(recipeId) {
   const recipe = recipes.find(r => r.id === recipeId);
@@ -305,6 +378,7 @@ function showRecipeDetail(recipeId) {
 
   const defaultImage = 'https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=600';
   const difficultyClass = recipe.difficulty ? recipe.difficulty.toLowerCase() : 'medium';
+  const isFav = isFavorite(recipe.id);
 
   const detailContent = document.getElementById('recipeDetailContent');
   const detailModal = document.getElementById('recipeDetailModal');
@@ -340,6 +414,9 @@ function showRecipeDetail(recipeId) {
     </div>
 
     <div class="detail-actions">
+      <button class="btn btn-favorite-detail ${isFav ? 'active' : ''}" onclick="toggleFavoriteDetail('${recipe.id}')">
+        ${isFav ? '❤️ Remove from Favorites' : '🤍 Add to Favorites'}
+      </button>
       <button class="btn btn-edit" onclick="editRecipe('${recipe.id}')">✏️ Edit Recipe</button>
       <button class="btn btn-delete" onclick="deleteRecipe('${recipe.id}')">🗑️ Delete Recipe</button>
     </div>
@@ -347,6 +424,15 @@ function showRecipeDetail(recipeId) {
 
   detailModal.style.display = 'flex';
   document.body.style.overflow = 'hidden';
+}
+
+// Toggle favorite from detail modal
+function toggleFavoriteDetail(recipeId) {
+  const recipe = recipes.find(r => r.id === recipeId);
+  if (recipe) {
+    toggleFavorite(recipe);
+    showRecipeDetail(recipeId); // Refresh modal
+  }
 }
 
 // Show add recipe form

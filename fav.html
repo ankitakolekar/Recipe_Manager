@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Favorite Recipes - Your most loved recipes" />
+  <title>Favorite Recipes — Recipe Manager</title>
+  <link rel="icon" href="https://img.icons8.com/fluency/48/000000/restaurant.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="favourite.css" />
+</head>
+<body>
+  <header>
+    <div class="header-main">
+      <div class="header-brand">
+        <img src="https://img.icons8.com/fluency/96/restaurant.png" class="brand-logo" alt="Recipe Icon">
+        <h1 class="brand-title">Recipe Manager</h1>
+      </div>
+      <div class="search-wrap" role="search" aria-label="Search recipes">
+        <div class="search" role="searchbox">
+          <input aria-label="Search products" type="search" id="searchInput" placeholder="Search products...">
+          <button class="btn-search" aria-label="Search">Search</button>
+        </div>
+      </div>
+      <div class="header-filters">
+        <a href="index.html" class="btn-home" title="Go Home">
+          <span class="home-icon">🏠</span>
+          <span class="home-text">Home</span>
+        </a>
+        <a href="fav.html" class="btn-favorite active" title="Favorites">
+          <span class="fav-icon">❤️</span>
+          <span class="fav-text">Favorites</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="filters-section">
+      <div class="filters-container">
+        <div class="filter-group">
+          <div class="category-dropdown">
+            <button class="category-dropdown-btn" id="mainDifficultyBtn">
+              <span class="category-icon">⚙️</span>
+              <span class="category-text">Difficulty</span>
+              <span class="category-arrow">▼</span>
+            </button>
+            <div class="category-dropdown-menu" id="mainDifficultyMenu">
+              <div class="category-menu-item" data-difficulty="">
+                <span>All</span>
+              </div>
+              <div class="category-menu-item" data-difficulty="Easy">
+                <span>Easy</span>
+              </div>
+              <div class="category-menu-item" data-difficulty="Medium">
+                <span>Medium</span>
+              </div>
+              <div class="category-menu-item" data-difficulty="Hard">
+                <span>Hard</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-group">
+          <input type="number" id="mainTimeFilter" class="time-input" placeholder="e.g., 30" min="0">
+        </div>
+        
+        <div class="filter-group">
+          <div class="category-dropdown">
+            <button class="category-dropdown-btn" id="mainCategoryBtn">
+              <span class="category-icon">🍽️</span>
+              <span class="category-text">Categories</span>
+              <span class="category-arrow">▼</span>
+            </button>
+            <div class="category-dropdown-menu" id="mainCategoryMenu">
+              <div class="category-menu-item" data-dish="">
+                <span>🍽️ All</span>
+              </div>
+              <div class="category-menu-item" data-dish="biryani">
+                <span>🍛 Biryani</span>
+              </div>
+              <div class="category-menu-item" data-dish="pizza">
+                <span>🍕 Pizza</span>
+              </div>
+              <div class="category-menu-item" data-dish="burger">
+                <span>🍔 Burger</span>
+              </div>
+              <div class="category-menu-item" data-dish="pasta">
+                <span>🍝 Pasta</span>
+              </div>
+              <div class="category-menu-item" data-dish="cake">
+                <span>🍰 Cake</span>
+              </div>
+              <div class="category-menu-item" data-dish="other">
+                <span>🧩 Other</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="filter-group">
+          <button id="mainClearFilters" class="btn-clear-main">Clear Filters</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="favoriteGrid" class="recipe-grid"></section>
+
+    <p id="empty-msg" class="empty-message" style="display:none;">No favorite recipes yet. Start adding your favorites from the home page!</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Recipe Manager • Built with HTML, CSS & JavaScript</div>
+  </footer>
+
+  <script src="recipes-data.js"></script>
+  <script src="favourite.js"></script>
+</body>
+</html>
