@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+    <meta name="description" content="Shopping Cart - Recipe Manager" />
+    <meta name="theme-color" content="#e23744" />
+    <title>Cart - Recipe Manager</title>
+    <link rel="icon" href="https://img.icons8.com/fluency/48/000000/restaurant.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="cart.css" />
+</head>
+<body>
+    <header>
+        <div class="header-main">
+            <div class="header-brand">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <img src="https://img.icons8.com/fluency/96/restaurant.png" class="brand-logo" alt="Recipe Icon">
+                    <h1 class="brand-title">Recipe Manager</h1>
+                </div>
+                <div class="header-filters header-filters-mobile">
+                    <a href="index.html" class="btn-home" title="Home">
+                        <span class="home-icon">🏠</span>
+                        <span class="home-text">Home</span>
+                    </a>
+                    <a href="fav.html" class="btn-fav-icon" title="View Favorites">
+                        <span class="fav-icon-only">❤️</span>
+                    </a>
+                    <a href="cart.html" class="btn-cart-icon active" title="View Cart">
+                        <span class="cart-icon-only">🛒</span>
+                        <span class="cart-count" id="cart-count-mobile">0</span>
+                    </a>
+                </div>
+            </div>
+            <div class="search-wrap" role="search" aria-label="Search recipes">
+                <div class="search" role="searchbox">
+                    <input aria-label="Search products" type="search" id="searchInput" placeholder="Search products...">
+                    <button class="btn-search" aria-label="Search">Search</button>
+                </div>
+            </div>
+            <div class="header-filters header-filters-desktop">
+                <a href="index.html" class="btn-home" title="Home">
+                    <span class="home-icon">🏠</span>
+                    <span class="home-text">Home</span>
+                </a>
+                <a href="fav.html" class="btn-fav-icon" title="View Favorites">
+                    <span class="fav-icon-only">❤️</span>
+                </a>
+                <a href="cart.html" class="btn-cart-icon active" title="View Cart">
+                    <span class="cart-icon-only">🛒</span>
+                    <span class="cart-count" id="cart-count-desktop">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="page-header-cart">
+            <h2>🛒 Shopping Cart</h2>
+            <p class="cart-subtitle">Review your recipe items and proceed to order</p>
+        </section>
+
+        <div class="cart-content">
+            <div class="cart-grid">
+                <!-- Cart Items Section -->
+                <section class="cart-items-section">
+                    <div id="cart-items-list" class="cart-items-list">
+                        <!-- Cart items will be dynamically inserted here -->
+                    </div>
+                    <div id="empty-cart-msg" class="empty-cart-message" style="display: none;">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h3>Your cart is empty</h3>
+                        <p>Add some delicious recipes to get started!</p>
+                        <a href="index.html" class="btn-browse">Browse Recipes</a>
+                    </div>
+                </section>
+
+                <!-- Cart Summary Section -->
+                <aside class="cart-summary-section">
+                    <div class="cart-summary-card">
+                        <h3 class="summary-title">Order Summary</h3>
+                        
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <strong id="cart-subtotal">₹0.00</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Items</span>
+                            <strong id="cart-item-count">0</strong>
+                        </div>
+
+                        <div class="summary-section">
+                            <p class="shipping-label">🚚 <strong>Delivery</strong></p>
+                            <div id="shipping-info" class="shipping-info">
+                                <p class="shipping-note">Free delivery on orders above ₹500</p>
+                                <div class="shipping-charge">
+                                    <span>Delivery Charge:</span>
+                                    <strong id="shipping-cost">₹40</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-row total-row">
+                            <span>Total Amount</span>
+                            <strong id="cart-total" class="total-amount">₹0.00</strong>
+                        </div>
+
+                        <button id="checkout-btn" class="btn-checkout" disabled>
+                            <span>Proceed to Checkout</span>
+                            <span class="checkout-arrow">→</span>
+                        </button>
+
+                        <div class="secure-checkout">
+                            <span>🔒</span>
+                            <span>Secure Checkout</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>Recipe Manager - Your Kitchen Companion</p>
+        <p>Built with ❤️ using HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script src="recipes-data.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>

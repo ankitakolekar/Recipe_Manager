@@ -51,12 +51,88 @@ function updateFavoriteCount() {
   }
 }
 
+// Cart functionality
+const STORAGE_CART = 'recipeCart';
+
+function loadCart() {
+  try {
+    const raw = localStorage.getItem(STORAGE_CART) || '[]';
+    return JSON.parse(raw);
+  } catch {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount() {
+  const cart = loadCart();
+  const totalItems = cart.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+  
+  const countElements = document.querySelectorAll('.cart-count');
+  countElements.forEach(el => {
+    el.textContent = totalItems;
+    el.style.display = totalItems > 0 ? 'flex' : 'none';
+  });
+}
+
+function addToCart(recipe) {
+  const cart = loadCart();
+  const existing = cart.find(item => item.id === recipe.id);
+  
+  if (existing) {
+    existing.quantity = (Number(existing.quantity) || 1) + 1;
+  } else {
+    cart.push({
+      ...recipe,
+      quantity: 1,
+      price: recipe.price || Math.floor(Math.random() * 300) + 100 // Random price if not set
+    });
+  }
+  
+  saveCart(cart);
+  showCartNotification(recipe.title);
+}
+
+function showCartNotification(recipeName) {
+  const notification = document.createElement('div');
+  notification.style.cssText = `
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+    max-width: 300px;
+  `;
+  notification.innerHTML = `
+    <div style="font-weight: 600; margin-bottom: 0.25rem;">✅ Added to Cart!</div>
+    <div style="font-size: 0.9rem; opacity: 0.9;">${recipeName}</div>
+  `;
+  
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.style.animation = 'slideOut 0.3s ease';
+    setTimeout(() => notification.remove(), 300);
+  }, 3000);
+}
+
+
 // Initialize application
 document.addEventListener('DOMContentLoaded', () => {
   initializeRecipes();
   setupEventListeners();
   displayRecipes();
   updateFavoriteCount();
+  updateCartCount(); // Initialize cart count
   
   // Check if we need to open a specific recipe (from favorites page)
   const viewRecipeId = localStorage.getItem('viewRecipeId');
@@ -339,6 +415,7 @@ function createRecipeCard(recipe) {
   const difficultyClass = recipe.difficulty ? recipe.difficulty.toLowerCase() : 'medium';
   const isFav = isFavorite(recipe.id);
   const heartIcon = isFav ? '❤️' : '🤍';
+  const price = recipe.price || Math.floor(Math.random() * 300) + 100;
   
   return `
     <article class="recipe-card" data-id="${recipe.id}">
@@ -349,11 +426,15 @@ function createRecipeCard(recipe) {
       <div class="recipe-card-body">
         <h3 class="recipe-title">${escapeHtml(recipe.title)}</h3>
         <p class="recipe-desc">${escapeHtml(recipe.description || 'No description available')}</p>
-        <div class="recipe-meta">
+        <div class="recipe-info-row">
           <span class="time-badge">⏱️ ${recipe.times || 0} min</span>
           <span class="difficulty-badge ${difficultyClass}">${recipe.difficulty || 'Medium'}</span>
+          <div class="recipe-price">₹${price}</div>
         </div>
-        <button class="btn-view" onclick="event.stopPropagation(); showRecipeDetail('${recipe.id}')">View Recipe</button>
+        <div class="recipe-actions">
+          <button class="btn-view" onclick="event.stopPropagation(); showRecipeDetail('${recipe.id}')">View Recipe</button>
+          <button class="btn-add-cart" onclick="event.stopPropagation(); addToCart({id:'${recipe.id}', title:'${escapeHtml(recipe.title)}', price:${price}, image:'${recipe.image || defaultImage}', category:'${recipe.category || 'other'}', difficulty:'${recipe.difficulty || 'Medium'}', times:${recipe.times || 0}})">🛒 Add</button>
+        </div>
       </div>
     </article>
   `;
